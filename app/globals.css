@@ -1,19 +1,72 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
+  /* Colors */
+  --navy: #102a43;
+  --navy-deep: #0a1c30;
+  --navy-soft: #1b3a5b;
+  --gold: #c9a14a;
+  --gold-soft: #d8b66a;
+  --gold-deep: #a8843a;
+  --ink: #1b2733;
+  --ink-muted: #5a6b7b;
+  --ink-faint: #8a98a6;
+  --line: #e3e8ee;
+  --line-soft: #eef1f5;
+  --paper: #ffffff;
+  --mist: #f5f7f9;
+  --mist-2: #eef2f6;
+
+  /* Typography — populated by next/font variables set on <html> */
+  --serif: var(--font-spectral, Georgia, "Times New Roman", serif);
+  --sans: var(--font-ibm-plex-sans, system-ui, -apple-system, sans-serif);
+  --mono: var(--font-ibm-plex-mono, ui-monospace, monospace);
+
+  /* Layout */
+  --container-max: 1240px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Expose tokens to Tailwind utilities */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-mist-2: var(--mist-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+  --font-serif: var(--serif);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes scroll-pulse {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
 }

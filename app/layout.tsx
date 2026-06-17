@@ -1,17 +1,33 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Spectral } from "next/font/google";
 
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const spectral = Spectral({
+  variable: "--font-spectral",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Shangrila Group Nepal | Launching Soon",
+  title: "Shangrila Group Nepal — A Diversified Business Group",
   description:
-    "A new digital experience for Shangrila Group Nepal booking and guest services is launching soon.",
+    "Shangrila Group Nepal is a diversified business group operating across hospitality, real estate, construction, manpower, financial and legal services — building businesses and shaping Nepal's future.",
 };
 
 export default function RootLayout({
@@ -20,8 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html
+      lang="en"
+      className={`${spectral.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
