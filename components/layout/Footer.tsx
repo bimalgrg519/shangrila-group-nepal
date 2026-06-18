@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy-deep text-white/[0.66] pt-[clamp(64px,8vw,96px)]">
       <div className="w-full max-w-(--container-max) mx-auto px-(--gutter)">
-        <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-14 border-b border-white/10 [@media(max-width:860px)]:grid-cols-2 [@media(max-width:520px)]:grid-cols-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-white/10">
           {/* Brand column */}
           <div>
             <Brand onDark />
@@ -108,7 +108,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex justify-between items-center gap-4.5 flex-wrap py-7 text-[0.82rem] text-white/50">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4.5 flex-wrap py-7 text-[0.82rem] text-white/50">
           <span>© 2026 Shangrila Group Nepal. All rights reserved.</span>
           <div className="flex gap-6">
             <a href="#" className="transition-colors duration-200 hover:text-white">

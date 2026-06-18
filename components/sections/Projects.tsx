@@ -62,15 +62,15 @@ export default function Projects() {
 
         <Reveal
           delay={1}
-          className="grid grid-cols-4 auto-rows-[clamp(180px,16vw,240px)] gap-4 mt-[clamp(32px,4vw,52px)] [@media(max-width:900px)]:grid-cols-2 [@media(max-width:900px)]:auto-rows-[clamp(150px,22vw,220px)] [@media(max-width:520px)]:grid-cols-1 [@media(max-width:520px)]:auto-rows-[clamp(180px,55vw,260px)]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[clamp(180px,55vw,260px)] sm:auto-rows-[clamp(150px,22vw,220px)] lg:auto-rows-[clamp(180px,16vw,240px)] gap-4 mt-[clamp(32px,4vw,52px)]"
         >
           {projects.map((proj) => (
             <div
               key={proj.id}
               className={[
                 "relative rounded-(--radius) overflow-hidden",
-                proj.layout === "tall" ? "row-span-2 [@media(max-width:900px)]:row-auto" : "",
-                proj.layout === "wide" ? "col-span-2 [@media(max-width:520px)]:col-auto" : "",
+                proj.layout === "tall" ? "row-auto lg:row-span-2" : "",
+                proj.layout === "wide" ? "col-auto sm:col-span-2" : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -82,7 +82,7 @@ export default function Projects() {
                 className="object-cover"
                 sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 p-5 bg-[linear-gradient(180deg,transparent_40%,rgba(10,28,48,0.82))] flex flex-col justify-end text-white">
+              <div className="absolute inset-0 p-4 sm:p-5 bg-[linear-gradient(180deg,transparent_40%,rgba(10,28,48,0.82))] flex flex-col justify-end text-white">
                 <div className="font-mono text-[0.66rem] tracking-[0.16em] uppercase text-gold-soft">
                   {proj.tag}
                 </div>

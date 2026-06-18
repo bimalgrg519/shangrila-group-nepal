@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <section className="py-[clamp(72px,10vw,132px)] bg-paper" id="contact">
-      <div className="w-full max-w-(--container-max) mx-auto px-(--gutter) grid grid-cols-[1fr_1.1fr] gap-[clamp(40px,6vw,80px)] [@media(max-width:880px)]:grid-cols-1">
+      <div className="w-full max-w-(--container-max) mx-auto px-(--gutter) grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-[clamp(40px,6vw,80px)]">
         {/* Contact info */}
         <Reveal>
           <Eyebrow>Contact Us</Eyebrow>
@@ -112,7 +112,7 @@ export default function Contact() {
           </p>
 
           <form onSubmit={handleSubmit} noValidate>
-            <div className="grid grid-cols-2 gap-4.5 mt-7 [@media(max-width:480px)]:grid-cols-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5 mt-7">
               <div className="flex flex-col gap-2">
                 <label htmlFor="fname" className={labelClass}>
                   Full Name
@@ -161,7 +161,7 @@ export default function Contact() {
                   ))}
                 </select>
               </div>
-              <div className="flex flex-col gap-2 col-span-2 [@media(max-width:480px)]:col-span-1">
+              <div className="flex flex-col gap-2 col-span-1 sm:col-span-2">
                 <label htmlFor="message" className={labelClass}>
                   Message
                 </label>

@@ -41,7 +41,7 @@ export default function WhyUs() {
       id="why"
     >
       <div className="w-full max-w-(--container-max) mx-auto px-(--gutter)">
-        <div className="grid grid-cols-[0.85fr_1.15fr] gap-[clamp(40px,6vw,80px)] items-start [@media(max-width:900px)]:grid-cols-1">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-[clamp(40px,6vw,80px)] items-start">
           {/* Left column */}
           <div>
             <Reveal className="max-w-170" style={{ marginBottom: 0 }}>
@@ -55,7 +55,7 @@ export default function WhyUs() {
               </p>
             </Reveal>
 
-            <Reveal delay={2} className="relative mt-12 [@media(max-width:900px)]:max-w-[420px]">
+            <Reveal delay={2} className="relative mt-12 max-w-[420px] lg:max-w-none">
               <div className="aspect-3/4 rounded-(--radius) overflow-hidden relative bg-mist-2">
                 <Image
                   src="/why-choose-us.png"
@@ -64,7 +64,7 @@ export default function WhyUs() {
                   className="object-cover"
                 />
               </div>
-              <div className="bg-gold text-navy-deep p-7.5 rounded-(--radius) -mt-15 ml-7.5 relative z-2 shadow-[0_40px_60px_-40px_rgba(0,0,0,0.6)]">
+              <div className="bg-gold text-navy-deep p-5 sm:p-7.5 rounded-(--radius) -mt-10 sm:-mt-15 ml-4 sm:ml-7.5 relative z-2 shadow-[0_40px_60px_-40px_rgba(0,0,0,0.6)]">
                 <p className="font-serif text-[1.25rem] leading-[1.4] italic">
                   &ldquo;We measure success not by transactions, but by the partnerships that
                   outlast them.&rdquo;

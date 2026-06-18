@@ -7,7 +7,7 @@ export default function News() {
   return (
     <section className="py-[clamp(72px,10vw,132px)] bg-mist" id="news">
       <div className="w-full max-w-(--container-max) mx-auto px-(--gutter)">
-        <div className="flex justify-between items-end gap-6 flex-wrap mb-13">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 flex-wrap mb-13">
           <Reveal>
             <span className="inline-flex items-center gap-[0.6em] font-mono text-[0.72rem] tracking-[0.18em] uppercase font-normal text-gold-deep">
               <span className="inline-block w-7 h-px bg-gold shrink-0" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function News() {
           </a>
         </div>
 
-        <div className="grid grid-cols-3 gap-6.5 [@media(max-width:880px)]:grid-cols-1 [@media(max-width:880px)]:max-w-130">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6.5 max-w-130 sm:max-w-none">
           {newsArticles.map((article, i) => (
             <Reveal
               key={article.id}

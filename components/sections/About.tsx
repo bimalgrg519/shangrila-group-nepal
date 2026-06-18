@@ -15,9 +15,9 @@ const values = [
 export default function About() {
   return (
     <section className="py-[clamp(72px,10vw,132px)] bg-paper" id="about">
-      <div className="w-full max-w-(--container-max) mx-auto px-(--gutter) grid grid-cols-[1.05fr_1fr] gap-[clamp(40px,6vw,88px)] items-center [@media(max-width:880px)]:grid-cols-1 [@media(max-width:880px)]:gap-14">
+      <div className="w-full max-w-(--container-max) mx-auto px-(--gutter) grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-[clamp(40px,6vw,88px)] items-center">
         {/* Media column */}
-        <Reveal className="relative [@media(max-width:880px)]:max-w-115">
+        <Reveal className="relative max-w-115 lg:max-w-none">
           <div className="aspect-[4/5] rounded-[var(--radius)] overflow-hidden relative bg-mist-2">
             <Image
               src="/about-the-group-1.jpeg"
@@ -26,7 +26,7 @@ export default function About() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -right-7 -bottom-7 w-[52%] aspect-[4/3] rounded-[var(--radius)] overflow-hidden border-4 border-paper bg-mist-2 [@media(max-width:880px)]:right-0">
+          <div className="absolute right-0 lg:-right-7 -bottom-7 w-[52%] aspect-[4/3] rounded-[var(--radius)] overflow-hidden border-4 border-paper bg-mist-2">
             <Image
               src="/about-the-group-2.jpeg"
               alt="Shangrila Group Nepal"
@@ -61,7 +61,7 @@ export default function About() {
             contribute to Nepal&apos;s long-term growth — through partnerships that endure.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 mt-8 [@media(max-width:460px)]:grid-cols-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
             <div className="border border-line rounded-[var(--radius)] p-6.5 bg-mist">
               <h4 className="font-mono text-[0.72rem] tracking-[0.2em] uppercase text-gold-deep font-medium">
                 Our Mission

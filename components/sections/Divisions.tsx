@@ -17,7 +17,7 @@ export default function Divisions() {
           />
         </Reveal>
 
-        <div className="grid grid-cols-3 gap-6.5 [@media(max-width:980px)]:grid-cols-2 [@media(max-width:620px)]:grid-cols-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6.5">
           {divisions.map((div, i) => (
             <Reveal
               key={div.id}

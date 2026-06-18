@@ -29,16 +29,28 @@ export default function Header() {
   return (
     <header
       className={[
-        `fixed ${solid ? "top-0" : "top-10.5"} left-0 right-0 z-40 border-b`,
-        "transition-[background,box-shadow,border-color] duration-400 ease-(--ease)",
-        solid
-          ? "bg-white/97 backdrop-blur-[8px] shadow-[0_1px_0_var(--line)] border-line"
-          : "bg-transparent border-transparent",
+        `fixed ${solid ? "top-0" : "top-10.5"} [@media(max-width:860px)]:top-0! left-0 right-0 z-40 border-b`,
+        "transition-[border-color] duration-400 ease-(--ease)",
+        solid ? "border-line" : "border-transparent",
       ].join(" ")}
       id="header"
     >
+      {/* Backdrop layer: kept off the header itself so backdrop-blur doesn't
+          turn <header> into a containing block for its fixed children (overlay, mobile nav) */}
+      <div
+        aria-hidden="true"
+        className={[
+          "absolute inset-0 -z-10",
+          "transition-[background,box-shadow] duration-400 ease-(--ease)",
+          solid ? "bg-white/97 backdrop-blur-[8px] shadow-[0_1px_0_var(--line)]" : "bg-transparent",
+        ].join(" ")}
+      />
+
       <div className="w-full max-w-(--container-max) mx-auto px-(--gutter)">
-        <nav className="flex items-center justify-between min-h-20 gap-6" aria-label="Primary">
+        <nav
+          className="flex items-center justify-between min-h-16 sm:min-h-20 gap-4 sm:gap-6"
+          aria-label="Primary"
+        >
           <Brand onDark={!solid} />
 
           {/* Mobile overlay */}
