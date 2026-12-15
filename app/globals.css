@@ -1,19 +1,210 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
+  --forest-green: #203118;
+  --texture-green: #1f2c19;
+  --gold-core: #fcb316;
+  --gold-highlight: #ffdb88;
+  --gold-edge: #be8d2d;
+  --gold-deep: #ba872c;
+  --white: #ffffff;
+  --gold-gradient: radial-gradient(
+    circle at center,
+    #ba872c 0%,
+    #ffdb88 18%,
+    #fcb316 63%,
+    #be8d2d 100%
+  );
+
+  --background: var(--white);
+  --foreground: var(--forest-green);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--forest-green);
+  --color-brand-deep: var(--texture-green);
+  --color-gold: var(--gold-core);
+  --color-gold-deep: var(--gold-deep);
+  --color-muted: #5c6656;
+  --color-line: #e4e7e0;
+  --font-sans: var(--font-source-sans);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gold-divider {
+  height: 1px;
+  background: var(--gold-gradient);
+  width: 100%;
+}
+
+/* Soft bottom fade — matches Superdesign scrim-hero-bottom */
+.scrim-hero {
+  background: linear-gradient(
+    to top,
+    rgba(82, 93, 76, 0.9) 0%,
+    rgba(32, 49, 24, 0.4) 15%,
+    transparent 100%
+  );
+}
+
+/* Matches header Inquire Now: gold fill, soft pill */
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--gold-core);
+  color: var(--forest-green);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta-primary:hover {
+  background-color: var(--gold-highlight);
+  transform: translateY(-2px);
+}
+
+/* Explicit: Tailwind treats gold-* as a scale under --color-gold, so this utility won't generate */
+.bg-gold-highlight {
+  background-color: var(--gold-highlight);
+}
+
+.cta-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--gold-core);
+  color: var(--gold-core);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+.cta-outline:hover {
+  background-color: var(--gold-core);
+  color: var(--forest-green);
+}
+
+/* Shared section eyebrows — consistent size across pages */
+.section-label {
+  color: var(--gold-core);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* On gold-highlight / light bands — brand ink for contrast */
+.section-label-brand {
+  color: var(--forest-green);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.business-row:not(:last-child) {
+  border-bottom: 1px solid rgba(252, 179, 22, 0.15);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Header: transparent at top → frosted after scroll (class toggled for cross-browser) */
+.site-header-bar {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background-color: transparent;
+  box-shadow: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  --header-ink: #ffffff;
+  --header-ink-muted: rgba(255, 255, 255, 0.75);
+  --header-ink-active: #fcb316;
+  --header-chrome: rgba(255, 255, 255, 0.3);
+}
+
+.site-header-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.site-header-bar.is-frosted {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px rgba(32, 49, 24, 0.1);
+  --header-ink: #203118;
+  --header-ink-muted: rgba(32, 49, 24, 0.55);
+  --header-ink-active: #ba872c;
+  --header-chrome: rgba(32, 49, 24, 0.15);
+}
+
+.site-header-bar.is-frosted .site-header-frost {
+  opacity: 1;
+}
+
+.site-header-brand {
+  color: var(--header-ink);
+}
+
+.site-header-link {
+  color: var(--header-ink-muted);
+  transition: color 0.2s ease;
+}
+.site-header-link:hover,
+.site-header-link.is-active {
+  color: var(--header-ink-active);
+}
+.site-header-link.is-active:hover {
+  color: var(--header-ink-active);
+}
+
+/* .site-header-logo {
+  border: 1px solid var(--header-chrome);
+} */
+
+.site-header-menu {
+  border: 1px solid var(--header-chrome);
+  color: var(--header-ink);
 }
